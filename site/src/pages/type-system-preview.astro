@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Type System Preview — Camp Claude"
+  description="Compare three type-system configurations side by side, with every text role rendered in each."
+  activeNav="none"
+>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" slot="head" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin slot="head" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Pixelify+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+
+  <section class="page">
+
+    <div class="header">
+      <div class="eyebrow">Internal · Type system preview</div>
+      <h1 class="page-h1">Three full type systems. <em>Pick by feel.</em></h1>
+      <p class="page-dek">Every text role on the site rendered in all three configurations. Same content, three column tracks. Read each column top to bottom — the feel across the entire system is what matters, not any single style.</p>
+    </div>
+
+    <!-- Shared wordmark -->
+    <div class="wordmark-shared">
+      <div class="ws-meta">Wordmark — same across all three configurations</div>
+      <div class="ws-mark">CAMP CLAUDE<span class="ws-dot">.</span></div>
+      <div class="ws-fontname">Press Start 2P</div>
+    </div>
+
+    <!-- Column headers -->
+    <div class="comparison">
+      <div class="config-col col-a">
+        <div class="col-header">
+          <div class="col-num">A</div>
+          <div class="col-name">Current — 4 fonts</div>
+          <p class="col-stack">Press Start 2P (display) · Instrument Serif (headlines + italic) · Inter Tight (body) · JetBrains Mono (labels)</p>
+          <div class="col-vibe">Editorial warmth + retro signature mark · maximum range</div>
+        </div>
+      </div>
+      <div class="config-col col-b">
+        <div class="col-header">
+          <div class="col-num">B</div>
+          <div class="col-name">Recommended — 2 fonts <span class="rec-pill">RECOMMENDED</span></div>
+          <p class="col-stack">Press Start 2P (display) · Space Mono (everything) · JetBrains Mono (small labels)</p>
+          <div class="col-vibe">Retro tech-zine · maximum cohesion · still warm via italic</div>
+        </div>
+      </div>
+      <div class="config-col col-c">
+        <div class="col-header">
+          <div class="col-num">C</div>
+          <div class="col-name">Full pixel — committed</div>
+          <p class="col-stack">Press Start 2P (display) · Pixelify Sans (everything) · JetBrains Mono (small labels)</p>
+          <div class="col-vibe">All-pixel brand · most distinctive · risk: long-form readability</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Each row: a type role rendered in 3 configs -->
+
+    <div class="row-label">Hero h1</div>
+    <div class="comparison">
+      <div class="config-col col-a"><h1 class="ts-h1">What does your week look like when <em>Claude triages your inbox</em> before 8 AM?</h1></div>
+      <div class="config-col col-b"><h1 class="ts-h1">What does your week look like when <em>Claude triages your inbox</em> before 8 AM?</h1></div>
+      <div class="config-col col-c"><h1 class="ts-h1">What does your week look like when <em>Claude triages your inbox</em> before 8 AM?</h1></div>
+    </div>
+
+    <div class="row-label">Section h2</div>
+    <div class="comparison">
+      <div class="config-col col-a"><h2 class="ts-h2">The old way of working with AI is <em>exhausting</em>.</h2></div>
+      <div class="config-col col-b"><h2 class="ts-h2">The old way of working with AI is <em>exhausting</em>.</h2></div>
+      <div class="config-col col-c"><h2 class="ts-h2">The old way of working with AI is <em>exhausting</em>.</h2></div>
+    </div>
+
+    <div class="row-label">Sub h3</div>
+    <div class="comparison">
+      <div class="config-col col-a"><h3 class="ts-h3">See Claude working on real files</h3></div>
+      <div class="config-col col-b"><h3 class="ts-h3">See Claude working on real files</h3></div>
+      <div class="config-col col-c"><h3 class="ts-h3">See Claude working on real files</h3></div>
+    </div>
+
+    <div class="row-label">Lead / Dek (italic editorial)</div>
+    <div class="comparison">
+      <div class="config-col col-a"><p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week.</p></div>
+      <div class="config-col col-b"><p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week.</p></div>
+      <div class="config-col col-c"><p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week.</p></div>
+    </div>
+
+    <div class="row-label">Body paragraph</div>
+    <div class="comparison">
+      <div class="config-col col-a"><p class="ts-body">Most professionals using AI right now are using it the way most people use a search engine. You have ChatGPT open in a tab. You ask it something. You copy the answer. You tweak it. You paste it into an email. You send. That's not AI working for you. That's you using AI as a slightly faster copy-paste tool.</p></div>
+      <div class="config-col col-b"><p class="ts-body">Most professionals using AI right now are using it the way most people use a search engine. You have ChatGPT open in a tab. You ask it something. You copy the answer. You tweak it. You paste it into an email. You send. That's not AI working for you. That's you using AI as a slightly faster copy-paste tool.</p></div>
+      <div class="config-col col-c"><p class="ts-body">Most professionals using AI right now are using it the way most people use a search engine. You have ChatGPT open in a tab. You ask it something. You copy the answer. You tweak it. You paste it into an email. You send. That's not AI working for you. That's you using AI as a slightly faster copy-paste tool.</p></div>
+    </div>
+
+    <div class="row-label">Italic emphasis (inline)</div>
+    <div class="comparison">
+      <div class="config-col col-a"><p class="ts-body">They're using the same Claude you are. They just opened <em>the other two doors</em>.</p></div>
+      <div class="config-col col-b"><p class="ts-body">They're using the same Claude you are. They just opened <em>the other two doors</em>.</p></div>
+      <div class="config-col col-c"><p class="ts-body">They're using the same Claude you are. They just opened <em>the other two doors</em>.</p></div>
+    </div>
+
+    <div class="row-label">Bullet list</div>
+    <div class="comparison">
+      <div class="config-col col-a">
+        <ul class="ts-list">
+          <li>3 × 90-minute live sessions</li>
+          <li>Kick-off call before Session 1</li>
+          <li>30-day replay access</li>
+          <li>10 ready-to-use skill templates</li>
+          <li>One automation running by Session 3</li>
+        </ul>
+      </div>
+      <div class="config-col col-b">
+        <ul class="ts-list">
+          <li>3 × 90-minute live sessions</li>
+          <li>Kick-off call before Session 1</li>
+          <li>30-day replay access</li>
+          <li>10 ready-to-use skill templates</li>
+          <li>One automation running by Session 3</li>
+        </ul>
+      </div>
+      <div class="config-col col-c">
+        <ul class="ts-list">
+          <li>3 × 90-minute live sessions</li>
+          <li>Kick-off call before Session 1</li>
+          <li>30-day replay access</li>
+          <li>10 ready-to-use skill templates</li>
+          <li>One automation running by Session 3</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row-label">Comparison table</div>
+    <div class="comparison">
+      <div class="config-col col-a">
+        <table class="ts-table">
+          <thead><tr><th>Surface</th><th>Job</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>Chat</td><td>Thinking</td><td>Words</td></tr>
+            <tr><td>Cowork</td><td>Doing</td><td>Files</td></tr>
+            <tr><td>Code</td><td>Building</td><td>Systems</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="config-col col-b">
+        <table class="ts-table">
+          <thead><tr><th>Surface</th><th>Job</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>Chat</td><td>Thinking</td><td>Words</td></tr>
+            <tr><td>Cowork</td><td>Doing</td><td>Files</td></tr>
+            <tr><td>Code</td><td>Building</td><td>Systems</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="config-col col-c">
+        <table class="ts-table">
+          <thead><tr><th>Surface</th><th>Job</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>Chat</td><td>Thinking</td><td>Words</td></tr>
+            <tr><td>Cowork</td><td>Doing</td><td>Files</td></tr>
+            <tr><td>Code</td><td>Building</td><td>Systems</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row-label">Eyebrow / section label</div>
+    <div class="comparison">
+      <div class="config-col col-a"><div class="ts-eyebrow">Camp Claude · Bootcamp · Round 1</div></div>
+      <div class="config-col col-b"><div class="ts-eyebrow">Camp Claude · Bootcamp · Round 1</div></div>
+      <div class="config-col col-c"><div class="ts-eyebrow">Camp Claude · Bootcamp · Round 1</div></div>
+    </div>
+
+    <div class="row-label">CTA button</div>
+    <div class="comparison">
+      <div class="config-col col-a"><a class="ts-cta" href="#">Yes, I Want In — $97</a></div>
+      <div class="config-col col-b"><a class="ts-cta" href="#">Yes, I Want In — $97</a></div>
+      <div class="config-col col-c"><a class="ts-cta" href="#">Yes, I Want In — $97</a></div>
+    </div>
+
+    <div class="row-label">Footer / colophon</div>
+    <div class="comparison">
+      <div class="config-col col-a"><div class="ts-foot">© 2026 RUDI LLC · Not affiliated with Anthropic</div></div>
+      <div class="config-col col-b"><div class="ts-foot">© 2026 RUDI LLC · Not affiliated with Anthropic</div></div>
+      <div class="config-col col-c"><div class="ts-foot">© 2026 RUDI LLC · Not affiliated with Anthropic</div></div>
+    </div>
+
+    <!-- Full hero in context -->
+    <div class="row-label big-row-label">In context — full hero block</div>
+    <div class="comparison comparison-wide">
+      <div class="config-col col-a">
+        <div class="ts-hero">
+          <div class="ts-hero-mark">CAMP CLAUDE<span class="dot">.</span></div>
+          <div class="ts-eyebrow">Bootcamp · Round 1</div>
+          <h1 class="ts-h1">What Does Your Week Look Like When <em>Claude Has Already Triaged Your Inbox</em> Before 8 AM?</h1>
+          <p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week. Walk away with one real automation running in your account.</p>
+          <a class="ts-cta" href="#">Yes, I Want In — $97</a>
+        </div>
+      </div>
+      <div class="config-col col-b">
+        <div class="ts-hero">
+          <div class="ts-hero-mark">CAMP CLAUDE<span class="dot">.</span></div>
+          <div class="ts-eyebrow">Bootcamp · Round 1</div>
+          <h1 class="ts-h1">What Does Your Week Look Like When <em>Claude Has Already Triaged Your Inbox</em> Before 8 AM?</h1>
+          <p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week. Walk away with one real automation running in your account.</p>
+          <a class="ts-cta" href="#">Yes, I Want In — $97</a>
+        </div>
+      </div>
+      <div class="config-col col-c">
+        <div class="ts-hero">
+          <div class="ts-hero-mark">CAMP CLAUDE<span class="dot">.</span></div>
+          <div class="ts-eyebrow">Bootcamp · Round 1</div>
+          <h1 class="ts-h1">What Does Your Week Look Like When <em>Claude Has Already Triaged Your Inbox</em> Before 8 AM?</h1>
+          <p class="ts-dek">In three live sessions, I'll show you exactly how I use Claude to run parts of RUDI that used to eat fifteen hours a week. Walk away with one real automation running in your account.</p>
+          <a class="ts-cta" href="#">Yes, I Want In — $97</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decision prompt -->
+    <div class="decision">
+      <h2 class="page-h2">Pick the column that <em>feels right</em>.</h2>
+      <p class="page-dek">Once you decide, I'll commit it across BaseLayout, the homepage, the bootcamp page, and the article template — about 15 minutes of edits.</p>
+      <ul class="decision-list">
+        <li><strong>A — Current:</strong> Eclectic editorial. Pixel logo on top of warm magazine type. Maximum range, less cohesion.</li>
+        <li><strong>B — Space Mono (recommended):</strong> Retro tech-zine. Coherent. Distinctive but readable.</li>
+        <li><strong>C — Pixelify Sans:</strong> All-pixel brand. Most committed retro look. Test how the body type feels at length — that's the make-or-break.</li>
+      </ul>
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .page { max-width: 1600px; margin: 0 auto; padding: 56px 32px 96px; }
+  .header { max-width: 900px; margin: 0 auto 56px; text-align: center; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin-bottom: 18px; }
+  .page-h1 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .page-h1 em { color: var(--rust); font-style: italic; }
+  .page-dek { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--ink-soft); margin: 0; }
+  .page-h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; text-align: center; }
+  .page-h2 em { color: var(--rust); font-style: italic; }
+
+  /* Wordmark shared section */
+  .wordmark-shared { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 4px; padding: 56px 32px; text-align: center; margin-bottom: 56px; }
+  .ws-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+  .ws-mark { font-family: "Press Start 2P", monospace; font-size: 56px; line-height: 1; letter-spacing: 0.05em; color: var(--rust); }
+  .ws-mark .ws-dot { color: var(--ink); }
+  .ws-fontname { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 24px; }
+
+  /* Comparison grid */
+  .comparison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .config-col { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 4px; padding: 28px 24px; min-height: 80px; }
+
+  /* Column headers */
+  .config-col .col-header { padding: 8px 0; }
+  .col-num { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--rust); margin-bottom: 12px; }
+  .col-name { font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; font-weight: 500; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .rec-pill { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; background: var(--ink); color: var(--paper); padding: 4px 8px; border-radius: 2px; }
+  .col-stack { font-size: 13px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 14px; }
+  .col-vibe { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--rust); padding-top: 12px; border-top: 1px solid var(--line-soft); line-height: 1.5; }
+
+  /* Row labels */
+  .row-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin: 36px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .big-row-label { font-size: 11px; padding-top: 36px; margin-top: 48px; }
+
+  /* ════════════════════════════════════════════ */
+  /* Config A — Current (Press Start 2P + Instrument Serif + Inter Tight + JetBrains Mono) */
+  /* ════════════════════════════════════════════ */
+  .col-a .ts-h1 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 38px; line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); margin: 0; text-wrap: balance; }
+  .col-a .ts-h1 em { color: var(--rust); font-style: italic; }
+  .col-a .ts-h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 0; }
+  .col-a .ts-h2 em { color: var(--rust); font-style: italic; }
+  .col-a .ts-h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+  .col-a .ts-dek { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--ink-soft); margin: 0; }
+  .col-a .ts-body { font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .col-a .ts-body em { font-family: var(--serif); font-style: italic; color: var(--rust); font-size: 16px; }
+  .col-a .ts-list { font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--ink-soft); padding: 0; margin: 0; list-style: none; }
+  .col-a .ts-list li { padding: 8px 0; border-top: 1px solid var(--line-soft); display: flex; gap: 10px; }
+  .col-a .ts-list li:first-child { border-top: none; padding-top: 0; }
+  .col-a .ts-list li::before { content: "+"; color: var(--sage); font-family: var(--mono); }
+  .col-a .ts-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .col-a .ts-table th { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 10px; text-align: left; }
+  .col-a .ts-table td { padding: 10px; font-family: var(--sans); border-top: 1px solid var(--line); color: var(--ink); }
+  .col-a .ts-table td:first-child { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--rust); }
+  .col-a .ts-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); }
+  .col-a .ts-cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 14px 22px; border-radius: 2px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+  .col-a .ts-foot { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+
+  /* ════════════════════════════════════════════ */
+  /* Config B — Press Start 2P + Space Mono */
+  /* ════════════════════════════════════════════ */
+  .col-b .ts-h1 { font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0; text-wrap: balance; }
+  .col-b .ts-h1 em { color: var(--rust); font-style: italic; }
+  .col-b .ts-h2 { font-family: "Space Mono", monospace; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.005em; color: var(--ink); margin: 0; }
+  .col-b .ts-h2 em { color: var(--rust); font-style: italic; }
+  .col-b .ts-h3 { font-family: "Space Mono", monospace; font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--ink); margin: 0; }
+  .col-b .ts-dek { font-family: "Space Mono", monospace; font-style: italic; font-size: 18px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+  .col-b .ts-body { font-family: "Space Mono", monospace; font-size: 14px; line-height: 1.65; color: var(--ink-soft); margin: 0; }
+  .col-b .ts-body em { font-family: "Space Mono", monospace; font-style: italic; color: var(--rust); font-weight: 700; }
+  .col-b .ts-list { font-family: "Space Mono", monospace; font-size: 13px; line-height: 1.5; color: var(--ink-soft); padding: 0; margin: 0; list-style: none; }
+  .col-b .ts-list li { padding: 8px 0; border-top: 1px solid var(--line-soft); display: flex; gap: 10px; }
+  .col-b .ts-list li:first-child { border-top: none; padding-top: 0; }
+  .col-b .ts-list li::before { content: ">"; color: var(--sage); font-family: "Space Mono", monospace; font-weight: 700; }
+  .col-b .ts-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .col-b .ts-table th { background: var(--ink); color: var(--paper); font-family: "Space Mono", monospace; font-weight: 700; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 10px; text-align: left; }
+  .col-b .ts-table td { padding: 10px; font-family: "Space Mono", monospace; border-top: 1px solid var(--line); color: var(--ink); }
+  .col-b .ts-table td:first-child { font-weight: 700; color: var(--rust); }
+  .col-b .ts-eyebrow { font-family: "Space Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rust); }
+  .col-b .ts-cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 14px 22px; border-radius: 2px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  .col-b .ts-foot { font-family: "Space Mono", monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--muted); }
+
+  /* ════════════════════════════════════════════ */
+  /* Config C — Press Start 2P + Pixelify Sans */
+  /* ════════════════════════════════════════════ */
+  .col-c .ts-h1 { font-family: "Pixelify Sans", sans-serif; font-weight: 700; font-size: 38px; line-height: 1.1; letter-spacing: 0.01em; color: var(--ink); margin: 0; text-wrap: balance; }
+  .col-c .ts-h1 em { color: var(--rust); font-weight: 700; }
+  .col-c .ts-h2 { font-family: "Pixelify Sans", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; color: var(--ink); margin: 0; }
+  .col-c .ts-h2 em { color: var(--rust); }
+  .col-c .ts-h3 { font-family: "Pixelify Sans", sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--ink); margin: 0; }
+  .col-c .ts-dek { font-family: "Pixelify Sans", sans-serif; font-weight: 500; font-size: 19px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+  .col-c .ts-body { font-family: "Pixelify Sans", sans-serif; font-weight: 400; font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+  .col-c .ts-body em { font-family: "Pixelify Sans", sans-serif; font-weight: 700; color: var(--rust); }
+  .col-c .ts-list { font-family: "Pixelify Sans", sans-serif; font-weight: 400; font-size: 14px; line-height: 1.45; color: var(--ink-soft); padding: 0; margin: 0; list-style: none; }
+  .col-c .ts-list li { padding: 8px 0; border-top: 1px solid var(--line-soft); display: flex; gap: 10px; }
+  .col-c .ts-list li:first-child { border-top: none; padding-top: 0; }
+  .col-c .ts-list li::before { content: "▸"; color: var(--sage); font-family: var(--mono); }
+  .col-c .ts-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .col-c .ts-table th { background: var(--ink); color: var(--paper); font-family: "Pixelify Sans", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 10px; text-align: left; }
+  .col-c .ts-table td { padding: 10px; font-family: "Pixelify Sans", sans-serif; font-weight: 500; border-top: 1px solid var(--line); color: var(--ink); }
+  .col-c .ts-table td:first-child { font-weight: 700; color: var(--rust); }
+  .col-c .ts-eyebrow { font-family: "Pixelify Sans", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); }
+  .col-c .ts-cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 14px 22px; border-radius: 2px; font-family: "Pixelify Sans", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .col-c .ts-foot { font-family: "Pixelify Sans", sans-serif; font-weight: 400; font-size: 12px; color: var(--muted); }
+
+  /* In-context hero block */
+  .ts-hero { padding: 16px 0; }
+  .ts-hero-mark { font-family: "Press Start 2P", monospace; font-size: 22px; line-height: 1; letter-spacing: 0.04em; color: var(--rust); margin-bottom: 18px; }
+  .ts-hero-mark .dot { color: var(--ink); }
+  .ts-hero .ts-eyebrow { display: block; margin-bottom: 14px; }
+  .ts-hero .ts-h1 { margin-bottom: 16px; }
+  .ts-hero .ts-dek { margin-bottom: 24px; }
+
+  /* Decision section */
+  .decision { margin-top: 80px; padding: 56px 32px; background: var(--cream); border: 1px solid var(--line); border-radius: 4px; text-align: center; }
+  .decision .page-dek { margin-bottom: 32px; }
+  .decision-list { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; text-align: left; }
+  .decision-list li { padding: 14px 0; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .decision-list li:first-child { border-top: 1px solid var(--line); }
+  .decision-list li strong { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 1100px) {
+    .comparison { grid-template-columns: 1fr; }
+    .row-label { padding-top: 16px; }
+    .page-h1 { font-size: 38px; }
+    .ws-mark { font-size: 36px; }
+  }
+</style>

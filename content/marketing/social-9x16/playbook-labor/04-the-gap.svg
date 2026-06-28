@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 04 / 06 — THE GAP NOBODY MODELS
+  Stat: 71% productivity gains on AI-first tasks. 22% on everything else.
+  Visual: two stacked bars + numerals — the productivity bifurcation in one frame.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .lead  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #1F1C17; }
+      .mega  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 240px; font-variant-numeric: tabular-nums; }
+      .rowMono { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; }
+      .rowDesc { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 28px; fill: #3A352D; font-weight: 500; }
+      .punch { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 56px; fill: #1F1C17; }
+      .foot  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#F4EEE3"/>
+
+  <text x="80" y="170" class="label">Stanford Playbook / 04</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead -->
+  <text x="80" y="300" class="lead">Same models.</text>
+  <text x="80" y="380" class="lead" fill="#B5532A">Different work.</text>
+
+  <!-- ROW 1 — AI-first tasks, 71% -->
+  <text x="80" y="540" class="rowMono" fill="#B5532A">AI-First Tasks</text>
+  <text x="80" y="572" class="rowDesc">Software dev, coding, structured generation</text>
+  <text x="80" y="780" class="mega" fill="#B5532A">71%</text>
+  <!-- Bar visualization, 71% width -->
+  <rect x="80" y="810" width="710" height="14" fill="#B5532A"/>
+  <rect x="790" y="810" width="210" height="14" fill="#EBE3D3"/>
+  <text x="80" y="860" class="rowDesc" font-style="italic">median productivity gain.</text>
+
+  <!-- Divider -->
+  <line x1="80" y1="950" x2="1000" y2="950" stroke="#807668" stroke-width="1" opacity="0.3"/>
+
+  <!-- ROW 2 — everything else, 22% -->
+  <text x="80" y="1040" class="rowMono" fill="#807668">Everything Else</text>
+  <text x="80" y="1072" class="rowDesc">Strategy, sales, design, most management work</text>
+  <text x="80" y="1280" class="mega" fill="#807668">22%</text>
+  <!-- Bar visualization, 22% width -->
+  <rect x="80" y="1310" width="220" height="14" fill="#807668"/>
+  <rect x="300" y="1310" width="700" height="14" fill="#EBE3D3"/>
+  <text x="80" y="1360" class="rowDesc" font-style="italic">median productivity gain.</text>
+
+  <!-- Punchline -->
+  <text x="80" y="1500" class="punch">Useful.</text>
+  <text x="80" y="1570" class="punch" fill="#B5532A">Not transformative.</text>
+
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">04 / 06 →</text>
+</svg>

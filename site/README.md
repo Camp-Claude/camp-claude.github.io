@@ -13,7 +13,7 @@ Static Astro site for Camp Claude. Reads markdown from the sibling `../content/`
 ## Quickstart
 
 ```bash
-cd edu/campclaude/site
+cd apps/camp-claude/site
 npm install
 npm run dev        # → http://localhost:4321
 ```

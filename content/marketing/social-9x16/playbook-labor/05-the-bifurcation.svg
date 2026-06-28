@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 05 / 06 — THE BIFURCATION
+  The variable Stanford didn't measure: worker capability.
+  Visual: forked diagram — two divergent paths into the future.
+  Ink background = emphasis slide. The thesis card.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .labelD  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #D98962; text-transform: uppercase; }
+      .leadD   { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #FBF7EE; }
+      .pathTitle { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 36px; font-weight: 700; }
+      .pathMono  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase; }
+      .pathDesc  { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 26px; fill: #EBE3D3; }
+      .punch     { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 56px; fill: #FBF7EE; }
+      .punchEm   { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 56px; fill: #D98962; }
+      .footD   { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#1F1C17"/>
+
+  <text x="80" y="170" class="labelD">Stanford Playbook / 05</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead -->
+  <text x="80" y="300" class="leadD">The variable</text>
+  <text x="80" y="380" class="leadD">Stanford didn't</text>
+  <text x="80" y="460" class="leadD" fill="#D98962">measure.</text>
+
+  <!-- Fork starting point -->
+  <circle cx="540" cy="620" r="14" fill="#D98962"/>
+  <text x="565" y="610" class="pathMono" fill="#D98962">Worker capability</text>
+
+  <!-- Diverging lines -->
+  <path d="M 540 634 Q 320 800 220 1000" stroke="#6B7A5A" stroke-width="3" fill="none"/>
+  <path d="M 540 634 Q 760 800 860 1000" stroke="#B5532A" stroke-width="3" fill="none"/>
+
+  <!-- LEFT PATH — capable + fluent -->
+  <circle cx="220" cy="1020" r="10" fill="#6B7A5A"/>
+  <text x="80" y="1080" class="pathMono" fill="#6B7A5A">Path A</text>
+  <text x="80" y="1130" class="pathTitle" fill="#FBF7EE">Capable + Fluent</text>
+  <text x="80" y="1180" class="pathDesc">Workers reach for</text>
+  <text x="80" y="1215" class="pathDesc">AI without thinking.</text>
+  <text x="80" y="1260" class="pathDesc" fill="#6B7A5A">→ middle market wins.</text>
+
+  <!-- RIGHT PATH — procurement -->
+  <circle cx="860" cy="1020" r="10" fill="#B5532A"/>
+  <text x="560" y="1080" class="pathMono" fill="#B5532A">Path B</text>
+  <text x="560" y="1130" class="pathTitle" fill="#FBF7EE">Procurement-only</text>
+  <text x="560" y="1180" class="pathDesc">License the tool.</text>
+  <text x="560" y="1215" class="pathDesc">Skip the readiness.</text>
+  <text x="560" y="1260" class="pathDesc" fill="#B5532A">→ stalls in the 95%.</text>
+
+  <!-- Punchline -->
+  <line x1="80" y1="1400" x2="180" y2="1400" stroke="#D98962" stroke-width="3"/>
+  <text x="80" y="1480" class="punch">The middle</text>
+  <text x="80" y="1550" class="punchEm">market may</text>
+  <text x="80" y="1620" class="punch">win this.</text>
+
+  <text x="80" y="1780" class="footD">@hoffdigital</text>
+  <text x="1000" y="1780" class="footD" text-anchor="end">05 / 06 →</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEMPLATE 02 — FRAMEWORK PYRAMID (Readiness Pyramid teaser)
+  Layout: Ink background (emphasis slide). Pyramid graphic LEFT, person stands RIGHT.
+  Best for: explaining a Camp Claude framework — Readiness Pyramid, Chat/Cowork/Code, etc.
+  Point at the pyramid while green-screened. Each tier labeled — talk through them top to bottom.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .labelDark { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.20em; fill: #D98962; text-transform: uppercase; }
+      .titleDark { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 84px; fill: #FBF7EE; }
+      .tierName  { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 32px; fill: #FBF7EE; font-weight: 600; letter-spacing: 0.02em; }
+      .tierMono  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 18px; fill: #D98962; letter-spacing: 0.16em; text-transform: uppercase; }
+      .footDark  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <!-- Ink background = emphasis slide -->
+  <rect width="1080" height="1920" fill="#1F1C17"/>
+
+  <!-- Top eyebrow -->
+  <text x="80" y="170" class="labelDark">The Readiness Pyramid</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Title -->
+  <text x="80" y="290" class="titleDark">Where are</text>
+  <text x="80" y="380" class="titleDark">you actually?</text>
+
+  <!-- PYRAMID — left half, four tiers. Point of pyramid at top. -->
+  <!-- Tier 4 (Fluency) — apex, smallest, rust -->
+  <polygon points="290,560 430,560 360,470" fill="#B5532A" stroke="#FBF7EE" stroke-width="2"/>
+  <text x="470" y="525" class="tierMono">04</text>
+  <text x="470" y="558" class="tierName">Fluency</text>
+
+  <!-- Tier 3 (Proficiency) -->
+  <polygon points="230,680 490,680 430,560 290,560" fill="#D98962" stroke="#FBF7EE" stroke-width="2"/>
+  <text x="530" y="635" class="tierMono">03</text>
+  <text x="530" y="668" class="tierName">Proficiency</text>
+
+  <!-- Tier 2 (Literacy) -->
+  <polygon points="170,800 550,800 490,680 230,680" fill="#6B7A5A" stroke="#FBF7EE" stroke-width="2"/>
+  <text x="590" y="755" class="tierMono">02</text>
+  <text x="590" y="788" class="tierName">Literacy</text>
+
+  <!-- Tier 1 (Awareness) — base, widest -->
+  <polygon points="110,920 610,920 550,800 170,800" fill="#3A352D" stroke="#FBF7EE" stroke-width="2"/>
+  <text x="650" y="875" class="tierMono">01</text>
+  <text x="650" y="908" class="tierName">Awareness</text>
+
+  <!-- Caption below pyramid -->
+  <text x="80" y="1060" font-family="Inter Tight, Inter, system-ui, sans-serif" font-size="34" fill="#EBE3D3" font-weight="500">Most teams stop at literacy.</text>
+  <text x="80" y="1105" font-family="Inter Tight, Inter, system-ui, sans-serif" font-size="34" fill="#D98962" font-weight="500" font-style="italic">Camp Claude moves you up.</text>
+
+  <!-- Lower half empty — person stands RIGHT of pyramid, pointing at it -->
+
+  <!-- Bottom footer -->
+  <text x="80" y="1780" class="footDark">@hoffdigital</text>
+  <text x="1000" y="1780" class="footDark" text-anchor="end">CAMP / 04</text>
+</svg>

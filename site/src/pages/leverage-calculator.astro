@@ -1,0 +1,915 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  calculateDynamicFrontier,
+  calculateRungs,
+  findOptimalHandoff,
+} from '../lib/agentLeverageMath.mjs';
+
+const initialConfig = {
+  budgetMinutes: 240,
+  soloMinutes: 240,
+  minHumanMinutes: 10,
+  reviewMinutesAtPerfect: 70,
+  agentFloor: 0.8,
+  qualityCeiling: 1,
+  qaExponent: 2,
+  targetQuality: 0.92,
+  minimumAcceptableQuality: 0.8,
+  agentQualityCap: 0.8,
+  agentStartMinutes: 2,
+  agentMinutesAtCap: 20,
+  agentCurveExponent: 2,
+  humanMinuteWeight: 50,
+  agentCapGainPerPeriod: 0.06,
+  forecastPeriods: 5,
+};
+
+const initialHandoffConfig = {
+  budgetMinutes: initialConfig.budgetMinutes,
+  soloMinutes: initialConfig.soloMinutes,
+  targetQuality: initialConfig.targetQuality,
+  verifyMinutes: initialConfig.minHumanMinutes,
+  residualReviewMinutes: initialConfig.reviewMinutesAtPerfect - initialConfig.minHumanMinutes,
+  residualQualitySpan: 0.2,
+  humanResidualExponent: initialConfig.qaExponent,
+  agentStartQuality: initialConfig.agentFloor,
+  agentQualityCap: initialConfig.agentQualityCap,
+  agentStartMinutes: initialConfig.agentStartMinutes,
+  agentMinutesAtCap: initialConfig.agentMinutesAtCap,
+  agentCurveExponent: initialConfig.agentCurveExponent,
+  humanMinuteWeight: initialConfig.humanMinuteWeight,
+  agentCapGainPerPeriod: initialConfig.agentCapGainPerPeriod,
+  agentMaxQualityCap: 1,
+  forecastPeriods: initialConfig.forecastPeriods,
+};
+
+const initialOptimum = findOptimalHandoff(initialHandoffConfig);
+const initialForecast = calculateDynamicFrontier(initialHandoffConfig);
+const initialRungs = calculateRungs({
+  ...initialConfig,
+  targetQuality: initialConfig.targetQuality,
+});
+
+const compactNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const qualityLabel = (value) => value.toFixed(2);
+const preciseQualityLabel = (value) => value.toFixed(3);
+const minutesLabel = (value) => `${compactNumber.format(value)} min`;
+const numberLabel = (value) => compactNumber.format(value);
+---
+
+<BaseLayout
+  title="Agent leverage calculator"
+  description="A working calculator for agent handoff, human QA time, capacity, leverage, and frontier forecasts."
+  activeNav="learn"
+>
+  <main class="calculator-shell">
+    <section class="calculator-head">
+      <div>
+        <div class="eyebrow">Verification model</div>
+        <h1>Leverage calculator</h1>
+      </div>
+      <p>
+        Capacity follows the human attention bottleneck:
+        <strong>tasks = budget / h(Q|Qh)</strong>.
+      </p>
+    </section>
+
+    <section class="tool-grid" aria-label="Agent leverage calculator">
+      <div class="control-rail" id="controlRail">
+        <form class="control-panel" id="leverageControls">
+          <fieldset>
+            <legend>Task</legend>
+            <label>
+              <span>Solo task minutes</span>
+              <input data-control id="soloMinutes" min="1" step="5" type="number" value={initialConfig.soloMinutes} />
+              <small>Time without an agent.</small>
+            </label>
+            <label>
+              <span>Work block minutes</span>
+              <input data-control id="budgetMinutes" min="1" step="5" type="number" value={initialConfig.budgetMinutes} />
+              <small>Your attention budget.</small>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Review</legend>
+            <label>
+              <span>Verify-only minutes</span>
+              <input data-control id="minHumanMinutes" min="0" step="1" type="number" value={initialConfig.minHumanMinutes} />
+              <small>Check and approve if already good.</small>
+            </label>
+            <label>
+              <span>Finish from rough draft</span>
+              <input data-control id="reviewMinutesAtPerfect" min="0" step="1" type="number" value={initialConfig.reviewMinutesAtPerfect} />
+              <small>Human finish time from a 0.80 draft.</small>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Quality</legend>
+            <label>
+              <span>Required bar</span>
+              <input data-control id="targetQuality" max="1" min="0" step="0.01" type="number" value={initialConfig.targetQuality} />
+              <small>Quality needed to count.</small>
+            </label>
+            <label>
+              <span>Agent reach today</span>
+              <input data-control id="agentQualityCap" max="1" min="0" step="0.01" type="number" value={initialConfig.agentQualityCap} />
+              <small>Best current agent output.</small>
+            </label>
+            <label>
+              <span>Reach gain per period</span>
+              <input data-control id="agentCapGainPerPeriod" min="0" step="0.01" type="number" value={initialConfig.agentCapGainPerPeriod} />
+              <small>Forecast improvement per step.</small>
+            </label>
+          </fieldset>
+
+          <p class="assumption-note">Assumes a 0.80 rough baseline, quadratic review cost, and cheap agent minutes.</p>
+        </form>
+      </div>
+
+      <div class="content-column">
+        <section class="result-panel" aria-live="polite">
+          <div class="result-topline">
+            <div>
+              <div class="metric-label">Current target</div>
+              <div class="metric-value" id="targetQualityOut">{qualityLabel(initialOptimum.targetQuality)}</div>
+            </div>
+            <div>
+              <div class="metric-label">Optimal handoff</div>
+              <div class="metric-value sage" id="bestQualityOut">{preciseQualityLabel(initialOptimum.handoffQuality)}</div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <span>Human time</span>
+              <strong id="humanMinutesOut">{minutesLabel(initialOptimum.humanMinutes)}</strong>
+            </article>
+            <article>
+              <span>Agent time</span>
+              <strong id="agentMinutesOut">{minutesLabel(initialOptimum.agentMinutes)}</strong>
+            </article>
+            <article>
+              <span>Capacity</span>
+              <strong id="capacityOut">{numberLabel(initialOptimum.capacity)} tasks</strong>
+            </article>
+            <article>
+              <span>Leverage</span>
+              <strong id="leverageOut">{numberLabel(initialOptimum.leverage)}x</strong>
+            </article>
+            <article>
+              <span>Time saved</span>
+              <strong id="timeSavedOut">{minutesLabel(initialOptimum.timeSavedMinutes)}</strong>
+            </article>
+          </div>
+
+          <div class="capacity-chart" aria-label="Agent frontier comparison">
+            <div class="bar-row">
+              <span>Q cap</span>
+              <div class="track"><i id="targetCapacityBar" style={`width: ${Math.min(100, Math.max(0, (initialOptimum.agentQualityCap - initialConfig.agentFloor) / (initialConfig.targetQuality - initialConfig.agentFloor)) * 100)}%`}></i></div>
+              <b id="targetCapacityLabel">{qualityLabel(initialOptimum.agentQualityCap)}</b>
+            </div>
+            <div class="bar-row">
+              <span>Qh</span>
+              <div class="track"><i class="sage-bar" id="bestCapacityBar" style={`width: ${Math.min(100, Math.max(0, (initialOptimum.handoffQuality - initialConfig.agentFloor) / (initialConfig.targetQuality - initialConfig.agentFloor)) * 100)}%`}></i></div>
+              <b id="bestCapacityLabel">{qualityLabel(initialOptimum.handoffQuality)}</b>
+            </div>
+          </div>
+
+          <p class="model-line" id="modelLine">
+            At Q cap {qualityLabel(initialOptimum.agentQualityCap)}, the optimal handoff is {preciseQualityLabel(initialOptimum.handoffQuality)} and your attention supports {numberLabel(initialOptimum.capacity)} tasks per block.
+          </p>
+          <p class="error-line" id="errorLine" hidden></p>
+        </section>
+
+        <section class="forecast-section">
+          <div>
+            <div class="eyebrow">Dynamic frontier</div>
+            <h2>Leverage as Q cap rises</h2>
+          </div>
+          <div class="forecast-list" id="forecastRows">
+            {initialForecast.map((period) => (
+              <article class="forecast-row">
+                <div>
+                  <span>Period {period.period}</span>
+                  <strong>{numberLabel(period.leverage)}x</strong>
+                </div>
+                <div class="track">
+                  <i style={`width: ${Math.min(100, period.leverage * 4)}%`}></i>
+                </div>
+                <p>
+                  Q cap {qualityLabel(period.agentQualityCap)} · Qh {preciseQualityLabel(period.handoffQuality)} · h {minutesLabel(period.humanMinutes)} · apex {numberLabel(period.retainedApexPercent)}%
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="rung-section">
+          <div>
+            <div class="eyebrow">Discrete calculus</div>
+            <h2>Quality rungs</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quality step</th>
+                  <th>Human time</th>
+                  <th>Time increase</th>
+                  <th>Capacity</th>
+                </tr>
+              </thead>
+              <tbody id="rungRows">
+                {initialRungs.map((rung) => (
+                  <tr>
+                    <td>{qualityLabel(rung.fromQuality)} -> {qualityLabel(rung.toQuality)}</td>
+                    <td>{minutesLabel(rung.fromHumanMinutes)} -> {minutesLabel(rung.toHumanMinutes)}</td>
+                    <td>&gt; {numberLabel(rung.requiredValueLiftPercent)}%</td>
+                    <td>{numberLabel(rung.fromCapacity)} -> {numberLabel(rung.toCapacity)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import {
+    calculateDynamicFrontier,
+    calculateRungs,
+    findOptimalHandoff,
+  } from '../lib/agentLeverageMath.mjs';
+
+  const controlIds = [
+    'soloMinutes',
+    'budgetMinutes',
+    'minHumanMinutes',
+    'reviewMinutesAtPerfect',
+    'targetQuality',
+    'agentQualityCap',
+    'agentCapGainPerPeriod',
+  ];
+  const controls = Object.fromEntries(controlIds.map((id) => [id, document.getElementById(id)]));
+  const outputIds = [
+    'targetQualityOut',
+    'bestQualityOut',
+    'humanMinutesOut',
+    'agentMinutesOut',
+    'capacityOut',
+    'leverageOut',
+    'timeSavedOut',
+    'targetCapacityBar',
+    'bestCapacityBar',
+    'targetCapacityLabel',
+    'bestCapacityLabel',
+    'modelLine',
+    'errorLine',
+    'rungRows',
+    'forecastRows',
+  ];
+  const outputs = Object.fromEntries(outputIds.map((id) => [id, document.getElementById(id)]));
+
+  const BASE_AGENT_QUALITY = 0.8;
+  const HUMAN_QA_EXPONENT = 2;
+  const AGENT_START_MINUTES = 2;
+  const AGENT_MINUTES_AT_CAP = 20;
+  const AGENT_CURVE_EXPONENT = 2;
+  const HUMAN_MINUTE_WEIGHT = 50;
+
+  function readNumber(id) {
+    return Number(controls[id].value);
+  }
+
+  function qualityLabel(value) {
+    return value.toFixed(2);
+  }
+
+  function preciseQualityLabel(value) {
+    return value.toFixed(3);
+  }
+
+  const compactNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+
+  function numberLabel(value) {
+    return Number.isFinite(value) ? compactNumber.format(value) : 'unbounded';
+  }
+
+  function minutesLabel(value) {
+    return `${numberLabel(value)} min`;
+  }
+
+  function buildConfig() {
+    return {
+      soloMinutes: readNumber('soloMinutes'),
+      budgetMinutes: readNumber('budgetMinutes'),
+      minHumanMinutes: readNumber('minHumanMinutes'),
+      reviewMinutesAtPerfect: readNumber('reviewMinutesAtPerfect'),
+      agentFloor: BASE_AGENT_QUALITY,
+      targetQuality: readNumber('targetQuality'),
+      minimumAcceptableQuality: BASE_AGENT_QUALITY,
+      qualityCeiling: 1,
+      qaExponent: HUMAN_QA_EXPONENT,
+    };
+  }
+
+  function buildHandoffConfig() {
+    const verifyMinutes = readNumber('minHumanMinutes');
+
+    return {
+      soloMinutes: readNumber('soloMinutes'),
+      budgetMinutes: readNumber('budgetMinutes'),
+      targetQuality: readNumber('targetQuality'),
+      verifyMinutes,
+      residualReviewMinutes: Math.max(0, readNumber('reviewMinutesAtPerfect') - verifyMinutes),
+      residualQualitySpan: 0.2,
+      humanResidualExponent: HUMAN_QA_EXPONENT,
+      agentStartQuality: Math.min(BASE_AGENT_QUALITY, readNumber('agentQualityCap')),
+      agentQualityCap: readNumber('agentQualityCap'),
+      agentStartMinutes: AGENT_START_MINUTES,
+      agentMinutesAtCap: AGENT_MINUTES_AT_CAP,
+      agentCurveExponent: AGENT_CURVE_EXPONENT,
+      humanMinuteWeight: HUMAN_MINUTE_WEIGHT,
+      agentCapGainPerPeriod: readNumber('agentCapGainPerPeriod'),
+      agentMaxQualityCap: 1,
+      forecastPeriods: 5,
+    };
+  }
+
+  function qualityProgress(value, config) {
+    const qualityRange = config.targetQuality - config.agentStartQuality;
+
+    if (qualityRange <= 0) {
+      return 100;
+    }
+
+    return Math.min(100, Math.max(0, ((value - config.agentStartQuality) / qualityRange) * 100));
+  }
+
+  function updateBar(element, percent) {
+    element.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+  }
+
+  function renderRungs(rungs) {
+    outputs.rungRows.innerHTML = rungs
+      .map((rung) => `
+        <tr>
+          <td>${qualityLabel(rung.fromQuality)} -> ${qualityLabel(rung.toQuality)}</td>
+          <td>${minutesLabel(rung.fromHumanMinutes)} -> ${minutesLabel(rung.toHumanMinutes)}</td>
+          <td>&gt; ${numberLabel(rung.requiredValueLiftPercent)}%</td>
+          <td>${numberLabel(rung.fromCapacity)} -> ${numberLabel(rung.toCapacity)}</td>
+        </tr>
+      `)
+      .join('');
+  }
+
+  function renderForecast(forecast) {
+    outputs.forecastRows.innerHTML = forecast
+      .map((period) => `
+        <article class="forecast-row">
+          <div>
+            <span>Period ${period.period}</span>
+            <strong>${numberLabel(period.leverage)}x</strong>
+          </div>
+          <div class="track">
+            <i style="width: ${Math.min(100, period.leverage * 4)}%"></i>
+          </div>
+          <p>Q cap ${qualityLabel(period.agentQualityCap)} · Qh ${preciseQualityLabel(period.handoffQuality)} · h ${minutesLabel(period.humanMinutes)} · apex ${numberLabel(period.retainedApexPercent)}%</p>
+        </article>
+      `)
+      .join('');
+  }
+
+  function render() {
+    try {
+      const config = buildConfig();
+      const handoffConfig = buildHandoffConfig();
+      const optimum = findOptimalHandoff(handoffConfig);
+      const forecast = calculateDynamicFrontier(handoffConfig);
+      const rungs = calculateRungs(config);
+
+      outputs.targetQualityOut.textContent = qualityLabel(optimum.targetQuality);
+      outputs.bestQualityOut.textContent = preciseQualityLabel(optimum.handoffQuality);
+      outputs.humanMinutesOut.textContent = minutesLabel(optimum.humanMinutes);
+      outputs.agentMinutesOut.textContent = minutesLabel(optimum.agentMinutes);
+      outputs.capacityOut.textContent = `${numberLabel(optimum.capacity)} tasks`;
+      outputs.leverageOut.textContent = `${numberLabel(optimum.leverage)}x`;
+      outputs.timeSavedOut.textContent = minutesLabel(optimum.timeSavedMinutes);
+      outputs.targetCapacityLabel.textContent = qualityLabel(optimum.agentQualityCap);
+      outputs.bestCapacityLabel.textContent = qualityLabel(optimum.handoffQuality);
+      outputs.modelLine.textContent = `At Q cap ${qualityLabel(optimum.agentQualityCap)}, the optimal handoff is ${preciseQualityLabel(optimum.handoffQuality)} and your attention supports ${numberLabel(optimum.capacity)} tasks per block.`;
+      outputs.errorLine.hidden = true;
+      updateBar(outputs.targetCapacityBar, qualityProgress(optimum.agentQualityCap, handoffConfig));
+      updateBar(outputs.bestCapacityBar, qualityProgress(optimum.handoffQuality, handoffConfig));
+      renderRungs(rungs);
+      renderForecast(forecast);
+    } catch (error) {
+      outputs.errorLine.textContent = error instanceof Error ? error.message : 'Invalid calculator input.';
+      outputs.errorLine.hidden = false;
+    }
+  }
+
+  function syncControlRail() {
+    const rail = document.getElementById('controlRail');
+    const panel = document.getElementById('leverageControls');
+
+    if (!rail || !panel) {
+      return;
+    }
+
+    if (window.innerWidth <= 1020) {
+      rail.classList.remove('is-fixed');
+      panel.style.width = '';
+      return;
+    }
+
+    const railRect = rail.getBoundingClientRect();
+    const railTop = window.scrollY + railRect.top;
+    const shouldFix = window.scrollY > railTop - 56;
+
+    rail.classList.toggle('is-fixed', shouldFix);
+    panel.style.width = shouldFix ? `${railRect.width}px` : '';
+  }
+
+  Object.values(controls).forEach((control) => {
+    control.addEventListener('input', render);
+    control.addEventListener('change', render);
+  });
+
+  window.addEventListener('scroll', syncControlRail, { passive: true });
+  window.addEventListener('resize', syncControlRail);
+  syncControlRail();
+</script>
+
+<style>
+  .calculator-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 40px 64px;
+  }
+
+  .calculator-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .eyebrow {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2 {
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.08;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .calculator-head p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .calculator-head strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .control-panel,
+  .result-panel,
+  .table-wrap,
+  .forecast-list {
+    background: rgba(251, 247, 238, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  .control-rail {
+    min-width: 0;
+  }
+
+  .control-panel {
+    display: grid;
+    gap: 12px;
+    max-height: none;
+    overflow-y: visible;
+    padding: 14px;
+    position: static;
+  }
+
+  .control-rail.is-fixed .control-panel {
+    background: var(--cream);
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    position: fixed;
+    top: 56px;
+    z-index: 10;
+  }
+
+  .control-rail.is-fixed label small,
+  .control-rail.is-fixed .assumption-note {
+    display: none;
+  }
+
+  .content-column {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  fieldset {
+    border: 0;
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  fieldset + fieldset {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 12px;
+  }
+
+  legend {
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+    padding: 0;
+    text-transform: uppercase;
+  }
+
+  label {
+    display: grid;
+    gap: 5px;
+  }
+
+  label span {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  label small,
+  .assumption-note {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .assumption-note {
+    border-top: 1px solid var(--line-soft);
+    margin: 0;
+    padding-top: 10px;
+  }
+
+  input,
+  select {
+    appearance: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    font: inherit;
+    min-height: 36px;
+    padding: 6px 9px;
+    width: 100%;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: var(--ink-soft);
+    box-shadow: 0 0 0 2px rgba(31, 28, 23, 0.12);
+    outline: none;
+  }
+
+  .result-panel {
+    align-content: start;
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .result-topline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .metric-label,
+  .metrics span,
+  .bar-row span {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .metric-value {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1;
+    margin-top: 6px;
+  }
+
+  .metric-value.sage {
+    color: var(--ink);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line-soft);
+  }
+
+  .metrics article {
+    background: transparent;
+    border-right: 1px solid var(--line-soft);
+    min-height: 82px;
+    padding: 14px;
+  }
+
+  .metrics article:last-child {
+    border-right: 0;
+  }
+
+  .metrics strong {
+    color: var(--ink);
+    display: block;
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.12;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .capacity-chart {
+    background: transparent;
+    border: 1px solid var(--line-soft);
+    border-radius: 3px;
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .bar-row {
+    align-items: center;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 86px minmax(0, 1fr) 54px;
+  }
+
+  .bar-row b {
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .track {
+    background: rgba(31, 28, 23, 0.12);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .track i {
+    background: var(--ink-soft);
+    display: block;
+    height: 100%;
+    transition: width 0.18s ease;
+  }
+
+  .track i.sage-bar {
+    background: var(--muted);
+  }
+
+  .model-line,
+  .error-line {
+    border-left: 2px solid var(--muted);
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    padding-left: 12px;
+  }
+
+  .error-line {
+    border-left-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .rung-section {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .forecast-section {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .forecast-list {
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .forecast-row {
+    align-items: center;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 120px minmax(160px, 1fr) minmax(260px, 1.3fr);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .forecast-row:last-child {
+    border-bottom: 0;
+  }
+
+  .forecast-row span {
+    color: var(--muted);
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .forecast-row strong {
+    color: var(--ink);
+    display: block;
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  .forecast-row p {
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    min-width: 720px;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--line-soft);
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  td {
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 1020px) {
+    .calculator-shell {
+      padding: 28px 24px 56px;
+    }
+
+    .calculator-head,
+    .tool-grid,
+    .forecast-section,
+    .rung-section {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    .metric-value {
+      font-size: 34px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .control-panel {
+      max-height: none;
+      overflow-y: visible;
+      position: static;
+    }
+
+    .control-rail.is-fixed .control-panel {
+      max-height: none;
+      overflow-y: visible;
+      position: static;
+      width: auto;
+    }
+
+    .metrics article:nth-child(3n) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .calculator-shell {
+      padding: 24px 20px 48px;
+    }
+
+    .calculator-head {
+      gap: 14px;
+    }
+
+    .result-topline,
+    .metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .metrics article {
+      border-right: 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .metrics article:last-child {
+      border-bottom: 0;
+    }
+
+    .forecast-row {
+      grid-template-columns: 1fr;
+    }
+
+    .bar-row {
+      grid-template-columns: 1fr;
+    }
+
+    .bar-row b {
+      text-align: left;
+    }
+  }
+</style>

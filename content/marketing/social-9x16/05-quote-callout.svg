@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEMPLATE 05 — ONE-SENTENCE CALLOUT
+  Layout: Cream background, oversized italic serif quote occupying upper 60%, rust emphasis on the key phrase.
+  Best for: signature framework drops, manifesto moments, "the one thing" reels.
+  Person stands lower-right or fills bottom third — the quote does the talking on its own.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label   { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .quoteL  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 104px; fill: #1F1C17; }
+      .quoteR  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 104px; fill: #B5532A; }
+      .attrib  { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 30px; fill: #3A352D; font-weight: 500; letter-spacing: 0.04em; }
+      .foot    { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <!-- Cream background, breathing room -->
+  <rect width="1080" height="1920" fill="#FBF7EE"/>
+
+  <!-- Top label -->
+  <text x="80" y="170" class="label">Camp Claude / One Sentence</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Oversize open quotation mark -->
+  <text x="60" y="380" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="280" fill="#B5532A" opacity="0.25">"</text>
+
+  <!-- The quote, with rust emphasis word -->
+  <text x="80" y="500" class="quoteL">Literacy is</text>
+  <text x="80" y="610" class="quoteL">knowing the</text>
+  <text x="80" y="720" class="quoteL">tool exists.</text>
+
+  <text x="80" y="880" class="quoteR">Fluency is</text>
+  <text x="80" y="990" class="quoteR">reaching for it</text>
+  <text x="80" y="1100" class="quoteR">without thinking.</text>
+
+  <!-- Attribution rule + line -->
+  <line x1="80" y1="1200" x2="180" y2="1200" stroke="#1F1C17" stroke-width="2"/>
+  <text x="80" y="1245" class="attrib">— Brandon Z. Hoff, Camp Claude</text>
+
+  <!-- Lower section blank — person sits lower-right -->
+
+  <!-- Bottom footer -->
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">learnrudi.com</text>
+</svg>

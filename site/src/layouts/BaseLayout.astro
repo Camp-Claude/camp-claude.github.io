@@ -30,7 +30,7 @@ const defaultDesc = 'The open curriculum for working with Claude as a real cowor
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap"
     rel="stylesheet"
   />
   <link rel="sitemap" href="/sitemap-index.xml" />
@@ -140,9 +140,17 @@ const defaultDesc = 'The open curriculum for working with Claude as a real cowor
     display: flex; align-items: center; justify-content: space-between;
     background: var(--paper);
   }
-  .brand { font-family: var(--serif); font-size: 26px; letter-spacing: -0.01em; color: var(--ink); font-style: italic; }
+  .brand {
+    font-family: "Press Start 2P", monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-transform: uppercase;
+    line-height: 1;
+  }
   .brand a { color: inherit; text-decoration: none; }
-  .brand .dot { color: var(--rust); font-style: normal; }
+  .brand .dot { color: var(--rust); }
+  .brand a:hover { color: var(--rust); }
   .topnav nav { display: flex; gap: 32px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
   .topnav nav a { color: var(--muted); text-decoration: none; }
   .topnav nav a:hover { color: var(--rust); }

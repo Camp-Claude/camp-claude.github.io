@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 06 / 06 — START WITH THE DIAGNOSTIC
+  Closer / CTA card. Three audit questions a leader should answer before
+  picking an AI strategy. Cream background = breathing room, the final word.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label   { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .lead    { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 84px; fill: #1F1C17; }
+      .leadEm  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 84px; fill: #B5532A; }
+      .qNum    { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 140px; fill: #B5532A; font-variant-numeric: tabular-nums; }
+      .qMono   { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 20px; letter-spacing: 0.18em; fill: #807668; text-transform: uppercase; }
+      .qText   { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 32px; fill: #1F1C17; font-weight: 500; }
+      .cta     { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 28px; fill: #FBF7EE; font-weight: 600; letter-spacing: 0.02em; }
+      .foot    { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#FBF7EE"/>
+
+  <text x="80" y="170" class="label">Stanford Playbook / 06</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead -->
+  <text x="80" y="300" class="lead">Don't pick a</text>
+  <text x="80" y="385" class="lead">strategy yet.</text>
+  <text x="80" y="495" class="leadEm">Audit first.</text>
+
+  <!-- Q1 -->
+  <text x="80" y="730" class="qNum">01</text>
+  <text x="290" y="660" class="qMono">Task profile</text>
+  <line x1="290" y1="675" x2="430" y2="675" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="720" class="qText">What fraction of your</text>
+  <text x="290" y="765" class="qText">work is actually AI-first?</text>
+
+  <!-- Q2 -->
+  <text x="80" y="960" class="qNum">02</text>
+  <text x="290" y="890" class="qMono">Strategy clarity</text>
+  <line x1="290" y1="905" x2="430" y2="905" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="950" class="qText">Are you augmenting</text>
+  <text x="290" y="995" class="qText">or transforming?</text>
+
+  <!-- Q3 -->
+  <text x="80" y="1190" class="qNum">03</text>
+  <text x="290" y="1120" class="qMono">Workforce readiness</text>
+  <line x1="290" y1="1135" x2="430" y2="1135" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="1180" class="qText">Is your team fluent,</text>
+  <text x="290" y="1225" class="qText">or just aware?</text>
+
+  <!-- CTA card -->
+  <rect x="60" y="1330" width="960" height="280" fill="#1F1C17" rx="8"/>
+  <text x="100" y="1400" class="label" fill="#D98962">Read the full piece</text>
+  <text x="100" y="1480" class="cta" font-size="44" fill="#FBF7EE">The Enterprise AI</text>
+  <text x="100" y="1530" class="cta" font-size="44" fill="#FBF7EE">Playbook has a</text>
+  <text x="100" y="1580" class="cta" font-size="44" fill="#D98962">labor problem.</text>
+
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">learnrudi.com/insights</text>
+</svg>

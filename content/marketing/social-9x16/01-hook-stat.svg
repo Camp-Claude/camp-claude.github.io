@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEMPLATE 01 — HOOK STAT
+  Layout: Hook headline (top) + huge rust numeral (mid) + caption + empty lower half for body cutout.
+  Best for: cold opens, scroll-stoppers, "did you know" stats.
+  Person stands in lower 40% — frame is paper so any green-screen cutout drops in cleanly.
+  Safe zones: TikTok UI eats top 100px and bottom 400px — content lives in middle band.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 26px; letter-spacing: 0.18em; fill: #807668; text-transform: uppercase; }
+      .hook  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 96px; fill: #1F1C17; }
+      .mega  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 420px; fill: #B5532A; }
+      .cap   { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 38px; fill: #3A352D; font-weight: 500; }
+      .foot  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <!-- Paper background -->
+  <rect width="1080" height="1920" fill="#F4EEE3"/>
+
+  <!-- Top-left section label -->
+  <text x="80" y="180" class="label">Camp Claude / Ep 04</text>
+  <line x1="80" y1="210" x2="220" y2="210" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Hook headline (two-line italic serif) -->
+  <text x="80" y="320" class="hook">You don't need</text>
+  <text x="80" y="420" class="hook">to learn to code.</text>
+
+  <!-- Mega numeral, rust accent -->
+  <text x="80" y="850" class="mega">200K</text>
+
+  <!-- Caption under the number -->
+  <text x="80" y="930" class="cap">tokens of context you're already</text>
+  <text x="80" y="980" class="cap">leaving on the table.</text>
+
+  <!-- Lower half intentionally blank — body cutout sits here -->
+
+  <!-- Subtle ground line so the person has a horizon -->
+  <line x1="80" y1="1500" x2="1000" y2="1500" stroke="#B5532A" stroke-width="2" stroke-dasharray="6 10" opacity="0.5"/>
+
+  <!-- Bottom footer -->
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">learnrudi.com</text>
+</svg>

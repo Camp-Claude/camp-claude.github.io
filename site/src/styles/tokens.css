@@ -16,9 +16,10 @@
   --sage:       #6B7A5A;
 
   /* typography */
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans:  "Inter Tight", system-ui, sans-serif;
-  --mono:  "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --serif:   "Space Mono", ui-monospace, monospace;   /* used for headlines */
+  --sans:    "Space Mono", ui-monospace, monospace;   /* used for body */
+  --mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;  /* small chrome labels */
+  --display: "Press Start 2P", monospace;             /* wordmark / hero display */
 }
 
 *, *::before, *::after { box-sizing: border-box; }

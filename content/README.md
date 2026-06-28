@@ -33,6 +33,7 @@ Files here are for the facilitator and the program architect. Not learner-facing
 |---|---|
 | [syllabus.md](program/syllabus.md) | Full cohort curriculum outline (5 sessions) |
 | [foundations-curriculum.md](program/foundations-curriculum.md) | Short cohort curriculum (4 sessions × 60 min) — the on-ramp |
+| [vertical-editions.md](program/vertical-editions.md) | Paid industry editions (Small Business → Real Estate → Finance) — the GTM skin on the curriculum |
 | [facilitator-guide.md](program/facilitator-guide.md) | Session scripts, timing, exercises, failure modes |
 | [asset-library.md](program/asset-library.md) | Master index of every asset the program needs |
 | [asset-plan.docx](program/asset-plan.docx) | Asset planning Word doc |
@@ -53,6 +54,10 @@ The curriculum body. Each file is the source material for a session deck *and* a
 | [automation-equation.md](teach/automation-equation.md) | Skill × Connector × Scheduled = Automation — the capstone formula |
 | [settings-tour.md](teach/settings-tour.md) | Five settings that actually matter (especially *Keep Computer Awake*) |
 | [models-and-tokens.md](teach/models-and-tokens.md) | Haiku / Sonnet / Opus — when to use what, how to preserve usage |
+| [structured-prompting.md](teach/structured-prompting.md) | The CRAFT on-ramp + Anthropic's ten-layer prompt brief |
+| [browser-workspace-system.md](teach/browser-workspace-system.md) | Tabs as channels — run Claude as a browser command center |
+| [projects.md](teach/projects.md) | Projects as containers for chats, with shared context |
+| [artifacts.md](teach/artifacts.md) | The side panel where Claude builds editable, exportable deliverables |
 
 ### [reference/](reference/) — Non-teaching reference
 
@@ -91,7 +96,7 @@ Rendered PDF takeaways for learners. Pin these in the community space.
 
 ### [videos/](videos/) — Video scripts + recordings
 
-Pre-recorded video content. Scripts live here before recording, file references after.
+Pre-recorded video content. Scripts live here before recording, file references after. The **[free-funnel series](videos/README.md)** (5 rough filming scripts: Welcome to Camp Claude → Tokens, Turns & Context → Browser & Workspace Management → Projects → Skills) is the top-of-funnel video layer, all filmed in claude.ai / Chat; start with [videos/README.md](videos/README.md) for the run-of-show and shared production setup. Video 1 has a full word-for-word script.
 
 ### [marketing/](marketing/) — Public-facing
 

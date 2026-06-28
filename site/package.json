@@ -8,6 +8,7 @@
     "predev": "node scripts/copy-decks.mjs",
     "dev": "astro dev",
     "start": "astro dev",
+    "test": "node --test",
     "prebuild": "node scripts/copy-decks.mjs",
     "build": "astro build",
     "preview": "astro preview --host --port 4321",

@@ -11,7 +11,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Hero — short, dual-CTA, router -->
   <section class="hero">
     <div>
-      <div class="eyebrow">Camp Claude · A program of RUDI</div>
+      <div class="wordmark"><span>CAMP CLAUDE</span><span class="wm-dot">.</span></div>
+      <div class="eyebrow">A program of RUDI</div>
       <h1>You've been using Claude as <em>a chatbot</em>. It can be your <em>coworker</em>.</h1>
       <p class="dek">Three live sessions. Build one automation that runs without you. Next cohort starts June 3.</p>
       <div class="hero-actions">
@@ -134,8 +135,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   /* Hero */
   .hero { padding: 96px 48px 72px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center; }
+  .wordmark {
+    font-family: "Press Start 2P", monospace;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--rust);
+    margin-bottom: 28px;
+  }
+  .wordmark .wm-dot { color: var(--ink); }
   .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: 88px; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 28px; text-wrap: balance; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: 88px; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 28px; text-wrap: balance; }
   h1 em { color: var(--rust); font-style: italic; }
   .dek { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.3; color: var(--ink-soft); margin: 0 0 40px; max-width: 48ch; }
   .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -154,7 +164,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .strip.cream { background: var(--cream); }
   .section-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin-bottom: 18px; }
   .strip.ink .section-eyebrow { color: var(--rust-soft); }
-  .section-h2 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 40px; text-wrap: balance; }
+  .section-h2 { font-family: var(--serif); font-weight: 700; font-size: 52px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 40px; text-wrap: balance; }
   .section-h2 em { color: var(--rust); font-style: italic; }
 
   /* Thesis */
@@ -170,7 +180,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .path.featured .path-label { color: var(--rust-soft); }
   .path .price { font-family: var(--serif); font-size: 52px; line-height: 1; letter-spacing: -0.02em; font-style: italic; color: var(--ink); }
   .path.featured .price { color: var(--paper); }
-  .path h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0; }
+  .path h3 { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.1; margin: 0; }
   .path h3 em { color: var(--rust); font-style: italic; }
   .path.featured h3 em { color: var(--rust-soft); }
   .path p { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
@@ -180,7 +190,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   /* Credibility */
   .credibility { display: grid; grid-template-columns: 2fr 1fr; gap: 64px; align-items: start; }
-  .cred-h2 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 24px; text-wrap: balance; }
+  .cred-h2 { font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 24px; text-wrap: balance; }
   .cred-h2 em { color: var(--rust); font-style: italic; }
   .credibility p { font-size: 17px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 16px; max-width: 58ch; }
   .credibility p strong { color: var(--ink); font-weight: 500; }
@@ -194,7 +204,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   /* Final */
   .final { text-align: center; }
-  .final-h2 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 36px; font-style: italic; text-wrap: balance; }
+  .final-h2 { font-family: var(--serif); font-weight: 700; font-size: 56px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 36px; font-style: italic; text-wrap: balance; }
   .final-h2 em { color: var(--rust); }
   .final-actions { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
 

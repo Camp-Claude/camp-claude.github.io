@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Blocky Mark Preview — Camp Claude"
+  description="Pixel/blocky display-mark candidates for Camp Claude."
+  activeNav="none"
+>
+  <!-- Load candidate display fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" slot="head" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin slot="head" />
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Rubik+Mono+One&family=Workbench&family=Bagel+Fat+One&family=Bungee&family=Bungee+Shade&family=Bowlby+One&display=swap"
+  />
+
+  <section class="page">
+    <div class="header">
+      <div class="eyebrow">Internal · Pixel mark preview</div>
+      <h1>Six pixel-blocky <em>directions</em>.</h1>
+      <p class="dek">Each set in the brand rust on paper, then again on ink. Hero size and small size shown for every option, plus a homepage-hero mockup with each one swapped in.</p>
+    </div>
+
+    <!-- For each font, show big + small + on ink -->
+
+    <div class="font-block" style="--font: 'Pixelify Sans', sans-serif;">
+      <div class="meta">
+        <div class="num">01</div>
+        <div class="label">Pixelify Sans · weight 700</div>
+        <p>Modern pixel, very readable, friendly. Closest to the "modern Minecraft" look. Great default — strikes a balance between pixel-art charm and contemporary type.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust" style="font-weight: 700;">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft" style="font-weight: 700;">CAMP CLAUDE</span>
+        </div>
+        <div class="render paper">
+          <span class="render-tag">small · paper</span>
+          <span class="mark mark-rust mark-small" style="font-weight: 700;">CAMP CLAUDE</span>
+        </div>
+        <div class="render paper">
+          <span class="render-tag">stacked</span>
+          <span class="mark mark-rust mark-stacked" style="font-weight: 700;">CAMP<br/>CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-block" style="--font: 'Press Start 2P', monospace;">
+      <div class="meta">
+        <div class="num">02</div>
+        <div class="label">Press Start 2P</div>
+        <p>Classic 8-bit / arcade. Most "video-game" feel of the bunch. Works well for swag and event posters; might read too gamer for serious corporate contexts.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust mark-pressstart">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft mark-pressstart">CAMP CLAUDE</span>
+        </div>
+        <div class="render paper">
+          <span class="render-tag">small · paper</span>
+          <span class="mark mark-rust mark-small mark-pressstart">CAMP CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-block" style="--font: 'Silkscreen', sans-serif;">
+      <div class="meta">
+        <div class="num">03</div>
+        <div class="label">Silkscreen · weight 700</div>
+        <p>Old-school bitmap, lower-x-height, more compact than Pixelify. Reads as <em>"deliberately retro"</em> rather than playful.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust" style="font-weight: 700;">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft" style="font-weight: 700;">CAMP CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-block" style="--font: 'Rubik Mono One', sans-serif;">
+      <div class="meta">
+        <div class="num">04</div>
+        <div class="label">Rubik Mono One</div>
+        <p>Not pixel-grid but extremely chunky. Closest to your reference image's <em>weight</em> while staying smooth — feels like "wooden block letters" rather than 8-bit pixel grid.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft">CAMP CLAUDE</span>
+        </div>
+        <div class="render paper">
+          <span class="render-tag">stacked</span>
+          <span class="mark mark-rust mark-stacked">CAMP<br/>CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-block" style="--font: 'Workbench', sans-serif;">
+      <div class="meta">
+        <div class="num">05</div>
+        <div class="label">Workbench · variable pixel</div>
+        <p>Modern variable pixel font — pixel grid with smooth transitions. Sophisticated; fits the editorial brand without being too retro.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft">CAMP CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-block" style="--font: 'Bagel Fat One', system-ui;">
+      <div class="meta">
+        <div class="num">06</div>
+        <div class="label">Bagel Fat One</div>
+        <p>Not pixel — extremely chunky rounded display. Mentioned for comparison: this is the <em>"playful"</em> end of the spectrum if you want warmth without retro.</p>
+      </div>
+      <div class="grid">
+        <div class="render paper big">
+          <span class="render-tag">hero · paper</span>
+          <span class="mark mark-rust">CAMP CLAUDE</span>
+        </div>
+        <div class="render ink big">
+          <span class="render-tag">hero · ink</span>
+          <span class="mark mark-rust-soft">CAMP CLAUDE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────── In context: hero mockups ─────────── -->
+    <div class="hero-mockups">
+      <div class="meta">
+        <div class="num">⌗</div>
+        <div class="label">In context — homepage hero with each font</div>
+        <p>Each font dropped into the existing homepage hero treatment. Compare how the chunky display reads against the warm editorial dek and SVG doors.</p>
+      </div>
+
+      <div class="hero-mock" style="--font: 'Pixelify Sans', sans-serif;">
+        <div class="hero-eyebrow">Camp Claude · A program of RUDI</div>
+        <div class="hero-title-mock"><span class="mark mark-rust" style="font-weight: 700;">CAMP CLAUDE</span></div>
+        <p class="hero-dek-mock">You've been using Claude as <em>a chatbot</em>. It can be your <em>coworker</em>. Three live sessions. Build one automation that runs without you.</p>
+        <div class="font-name">01 · Pixelify Sans</div>
+      </div>
+
+      <div class="hero-mock" style="--font: 'Rubik Mono One', sans-serif;">
+        <div class="hero-eyebrow">Camp Claude · A program of RUDI</div>
+        <div class="hero-title-mock"><span class="mark mark-rust">CAMP CLAUDE</span></div>
+        <p class="hero-dek-mock">You've been using Claude as <em>a chatbot</em>. It can be your <em>coworker</em>. Three live sessions. Build one automation that runs without you.</p>
+        <div class="font-name">04 · Rubik Mono One</div>
+      </div>
+
+      <div class="hero-mock" style="--font: 'Workbench', sans-serif;">
+        <div class="hero-eyebrow">Camp Claude · A program of RUDI</div>
+        <div class="hero-title-mock"><span class="mark mark-rust">CAMP CLAUDE</span></div>
+        <p class="hero-dek-mock">You've been using Claude as <em>a chatbot</em>. It can be your <em>coworker</em>. Three live sessions. Build one automation that runs without you.</p>
+        <div class="font-name">05 · Workbench</div>
+      </div>
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .page { max-width: 1280px; margin: 0 auto; padding: 64px 48px 96px; }
+  .header { margin-bottom: 64px; max-width: 900px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin-bottom: 18px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 16px; }
+  h1 em { color: var(--rust); font-style: italic; }
+  .dek { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink-soft); max-width: 60ch; margin: 0; }
+
+  .font-block { display: grid; grid-template-columns: 320px 1fr; gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); }
+  .font-block:last-of-type { border-bottom: 1px solid var(--line); }
+
+  .meta .num { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--rust); margin-bottom: 12px; }
+  .meta .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; font-weight: 500; }
+  .meta p { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .meta p em { color: var(--ink); font-style: italic; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .render { padding: 56px 32px; border-radius: 4px; position: relative; min-height: 180px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  .render.paper { background: var(--paper-soft); border: 1px solid var(--line); }
+  .render.ink { background: var(--ink); }
+  .render.big { padding: 80px 40px; }
+  .render-tag { position: absolute; top: 14px; left: 14px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); opacity: 0.7; }
+  .render.ink .render-tag { color: var(--rust-soft); opacity: 0.7; }
+
+  .mark { font-family: var(--font); font-size: 56px; line-height: 1; letter-spacing: 0.04em; }
+  .mark.mark-pressstart { font-size: 38px; letter-spacing: 0.1em; }
+  .mark.mark-small { font-size: 22px; }
+  .mark.mark-stacked { font-size: 64px; line-height: 0.95; text-align: center; }
+  .mark.mark-rust { color: var(--rust); }
+  .mark.mark-rust-soft { color: var(--rust-soft); }
+
+  /* Hero mockup */
+  .hero-mockups { padding: 56px 0 0; border-top: 1px solid var(--line); margin-top: 32px; }
+  .hero-mockups > .meta { margin-bottom: 32px; max-width: 600px; }
+  .hero-mock { padding: 64px 48px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 24px; position: relative; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust); margin-bottom: 18px; }
+  .hero-title-mock { margin: 0 0 24px; line-height: 1; }
+  .hero-title-mock .mark { font-size: 88px; line-height: 1; }
+  .hero-dek-mock { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.35; color: var(--ink-soft); max-width: 60ch; margin: 0; }
+  .hero-dek-mock em { color: var(--ink); }
+  .font-name { position: absolute; top: 14px; right: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .font-block { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 40px; }
+    .mark { font-size: 36px; }
+    .mark.mark-pressstart { font-size: 24px; }
+    .hero-title-mock .mark { font-size: 48px; }
+  }
+</style>

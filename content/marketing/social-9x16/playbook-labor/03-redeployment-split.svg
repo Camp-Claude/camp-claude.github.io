@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 03 / 06 — THE REDEPLOYMENT SPLIT
+  Stat: 45% reduced headcount. 55% redeployed. But the authors flag: 45% is a floor.
+  Visual: side-by-side split, then rust callout: "45% is a floor, not a ceiling."
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .lead  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #1F1C17; }
+      .pct   { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 220px; font-variant-numeric: tabular-nums; }
+      .pctLabel { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; }
+      .pctDesc  { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 30px; font-weight: 500; }
+      .callout  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 64px; fill: #FBF7EE; }
+      .calloutEm { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 64px; fill: #D98962; }
+      .foot  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#F4EEE3"/>
+
+  <text x="80" y="170" class="label">Stanford Playbook / 03</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead -->
+  <text x="80" y="300" class="lead">The redeployment</text>
+  <text x="80" y="380" class="lead">story has an</text>
+  <text x="80" y="460" class="lead" fill="#B5532A">expiration date.</text>
+
+  <!-- LEFT side — 45% reduced -->
+  <text x="80" y="550" class="pctLabel" fill="#807668">Reduced headcount</text>
+  <text x="80" y="780" class="pct" fill="#B5532A">45%</text>
+  <text x="80" y="830" class="pctDesc" fill="#3A352D">of successful</text>
+  <text x="80" y="870" class="pctDesc" fill="#3A352D">deployments.</text>
+
+  <!-- Divider -->
+  <line x1="540" y1="550" x2="540" y2="900" stroke="#807668" stroke-width="1" opacity="0.4"/>
+
+  <!-- RIGHT side — 55% redeployed -->
+  <text x="580" y="550" class="pctLabel" fill="#807668">Redeployed / held</text>
+  <text x="580" y="780" class="pct" fill="#6B7A5A">55%</text>
+  <text x="580" y="830" class="pctDesc" fill="#3A352D">moved staff up,</text>
+  <text x="580" y="870" class="pctDesc" fill="#3A352D">or kept them.</text>
+
+  <!-- Big dark callout — the actual story -->
+  <rect x="60" y="980" width="960" height="440" fill="#1F1C17" rx="8"/>
+  <text x="100" y="1060" class="label" fill="#D98962">The Authors' Caveat</text>
+  <text x="100" y="1160" class="callout">45% is a</text>
+  <text x="100" y="1240" class="calloutEm">floor,</text>
+  <text x="100" y="1320" class="callout">not a ceiling.</text>
+
+  <!-- Bottom note -->
+  <text x="80" y="1530" class="pctDesc" fill="#3A352D" font-style="italic">Today's pattern reflects an early</text>
+  <text x="80" y="1575" class="pctDesc" fill="#3A352D" font-style="italic">adoption phase. It won't hold.</text>
+
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">03 / 06 →</text>
+</svg>

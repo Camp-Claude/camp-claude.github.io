@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 01 / 06 — THE FRAME FLIP
+  Hook: Everyone quotes 95%. Stanford studied the 5%.
+  Visual: 95% with strikethrough (muted), 5% in rust circled.
+  Works as: carousel cover OR Reels cold-open.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .lead  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #1F1C17; }
+      .megaMuted { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 360px; fill: #807668; font-variant-numeric: tabular-nums; }
+      .megaRust  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 360px; fill: #B5532A; font-variant-numeric: tabular-nums; }
+      .cap   { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 36px; fill: #3A352D; font-weight: 500; }
+      .foot  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#F4EEE3"/>
+
+  <!-- Eyebrow -->
+  <text x="80" y="170" class="label">Stanford Playbook / 01</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead headline -->
+  <text x="80" y="300" class="lead">Everyone quotes</text>
+  <text x="80" y="380" class="lead">the failure rate.</text>
+
+  <!-- 95% with strikethrough — the consensus stat -->
+  <text x="80" y="780" class="megaMuted">95%</text>
+  <line x1="80" y1="680" x2="700" y2="680" stroke="#B5532A" stroke-width="10"/>
+  <text x="80" y="850" class="cap">of GenAI pilots fail (MIT NANDA).</text>
+
+  <!-- The pivot -->
+  <text x="80" y="970" class="lead">Stanford studied</text>
+  <text x="80" y="1050" class="lead">the 5% that didn't.</text>
+
+  <!-- 5% in rust, circled -->
+  <text x="80" y="1430" class="megaRust">5%</text>
+  <circle cx="220" cy="1310" r="180" fill="none" stroke="#B5532A" stroke-width="6" opacity="0.6"/>
+
+  <!-- Caption right of the 5% -->
+  <text x="500" y="1310" class="cap">51 deployments.</text>
+  <text x="500" y="1360" class="cap">41 organizations.</text>
+  <text x="500" y="1410" class="cap" fill="#B5532A">116 pages of receipts.</text>
+
+  <!-- Footer -->
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">Swipe →</text>
+</svg>

@@ -1,11 +1,11 @@
 ---
 title: "Structured Prompting — The Ten-Layer Brief"
-description: "A practical guide to Anthropic's ten-element prompt structure: when each layer matters, why most people only use one or two, and how to build a prompt that actually ships."
+description: "A practical guide to Anthropic's ten-element prompt structure — plus the CRAFT five-letter on-ramp (Context · Role · Action · Format · Tone): when each layer matters, why most people only use one or two, and how to build a prompt that actually ships."
 module: 8
 section: "teach"
 tier: "free"
-readTime: "12 min read"
-updated: "2026-04-28"
+readTime: "14 min read"
+updated: "2026-06-06"
 ---
 
 # Structured Prompting — The Ten-Layer Brief
@@ -44,6 +44,50 @@ Imagine you're handing a task to a contractor on their first day. You wouldn't s
 - A **reminder** at the end — "and don't forget to wrap your final verdict in the standard format"
 
 A good Claude prompt is the same shape. It's a brief, not a sentence.
+
+---
+
+## CRAFT — The Five-Letter On-Ramp
+
+The ten-layer brief is the destination. **CRAFT is how you get people moving on day one.** It's the five-letter version of the same idea — small enough to hold in your head, complete enough to fix most bad prompts on the spot. Teach CRAFT first; grow into the ten layers when a prompt needs more.
+
+**CRAFT** is five things you give Claude, in order:
+
+| Letter | You give Claude | One-liner |
+|---|---|---|
+| **C — Context** | The backstory — what you're working on, what's already true, the situation Claude is walking into. | *"Set the scene."* |
+| **R — Role** | The persona you want Claude to take on. | *"Tell it who to be."* |
+| **A — Action** | The task you actually want done. | *"Name the job."* |
+| **F — Format** | The shape of the output — length, structure, file type. | *"Say what the answer should look like."* |
+| **T — Tone** | The voice and mood — especially load-bearing for anything creative. | *"Set the voice."* |
+
+### A worked example
+
+Say you're building the Claude 101 session and you want a grading rubric for it. The one-liner — *"make me a rubric"* — gets you something generic. CRAFT it:
+
+- **C —** *"I'm building a workshop on Claude 101 for non-technical professionals."*
+- **R —** *"You are an expert course reviewer."*
+- **A —** *"Create a point-based rubric that scores a course on clarity, pacing, and hands-on practice."*
+- **F —** *"Each criterion ranked 1–5, under 50 words per row."*
+- **T —** *"Direct and professional."*
+
+Same task, completely different output — because Claude no longer has to guess at four of the five things that matter.
+
+### How CRAFT maps to the ten layers
+
+CRAFT isn't a different system — it's the five highest-leverage layers, renamed so they're memorable:
+
+| CRAFT | Becomes, in the ten-layer brief |
+|---|---|
+| **C**ontext | Layer 3 (background data) + Layer 6 (conversation history) |
+| **R**ole | Layer 1 (task & role) |
+| **A**ction | Layer 4 (detailed instructions) + Layer 7 (immediate reminder) |
+| **F**ormat | Layer 9 (output formatting) + Layer 10 (prefill) |
+| **T**one | Layer 2 (tone context) |
+
+What CRAFT *leaves out* is exactly what separates a good prompt from a production one: **examples** (Layer 5) and **guidelines** (Layer 8). That's the upgrade path — when a CRAFT prompt keeps failing on the same edge case, you've outgrown the mnemonic. Add the example, fence off the failure mode, and you're already reaching for the full ten layers.
+
+> **Rule of thumb:** Teach CRAFT live — it's the fastest way to move someone from one-liner prompts to briefs. The ten layers are the reference they grow into.
 
 ---
 

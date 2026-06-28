@@ -150,7 +150,7 @@ Answers:
 - closing: Decision-rule recap + "try it this week"
 ```
 
-**Output.** 32 slides, six sections (Three Models / Tokens / Context / Usage / Decision Rule / Closing), paper + ink + rust palette, Instrument Serif + Inter Tight + JetBrains Mono typography, three-vehicle metaphor carried through with geometric SVG illustrations. Live in `edu/campclaude/content/decks/models-and-tokens/`.
+**Output.** 32 slides, six sections (Three Models / Tokens / Context / Usage / Decision Rule / Closing), paper + ink + rust palette, Instrument Serif + Inter Tight + JetBrains Mono typography, three-vehicle metaphor carried through with geometric SVG illustrations. Live in `apps/camp-claude/content/decks/models-and-tokens/`.
 
 **This is the reference deck.** Every future Camp Claude deck should match its quality bar.
 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEMPLATE 04 — THREE STEPS
+  Layout: Cream background (breathing room), three numbered steps top→bottom, lower 600px clear.
+  Best for: process explainers — "how to start with Camp Claude", "3 ways to use Claude today".
+  Numerals use Instrument Serif italic, descriptors in Inter Tight. Mono captions for each step.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label    { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .title    { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #1F1C17; }
+      .stepNum  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 180px; fill: #B5532A; font-variant-numeric: tabular-nums; }
+      .stepName { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 44px; fill: #1F1C17; font-weight: 600; }
+      .stepCap  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+      .foot     { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <!-- Cream background = softest neutral, room to breathe -->
+  <rect width="1080" height="1920" fill="#FBF7EE"/>
+
+  <!-- Top label + accent bar -->
+  <text x="80" y="170" class="label">Camp Claude / Day 01</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Title -->
+  <text x="80" y="290" class="title">Three ways to</text>
+  <text x="80" y="370" class="title">start tonight.</text>
+
+  <!-- STEP 01 — Chat -->
+  <text x="80" y="600" class="stepNum">01</text>
+  <text x="290" y="540" class="stepCap">Chat</text>
+  <line x1="290" y1="555" x2="370" y2="555" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="600" class="stepName">Ask one real question</text>
+  <text x="290" y="650" class="stepName">about your actual job.</text>
+
+  <!-- STEP 02 — Cowork -->
+  <text x="80" y="830" class="stepNum">02</text>
+  <text x="290" y="770" class="stepCap">Cowork</text>
+  <line x1="290" y1="785" x2="370" y2="785" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="830" class="stepName">Drag in a doc. Edit it</text>
+  <text x="290" y="880" class="stepName">together, out loud.</text>
+
+  <!-- STEP 03 — Code -->
+  <text x="80" y="1060" class="stepNum">03</text>
+  <text x="290" y="1000" class="stepCap">Code</text>
+  <line x1="290" y1="1015" x2="370" y2="1015" stroke="#B5532A" stroke-width="2"/>
+  <text x="290" y="1060" class="stepName">Automate the thing you</text>
+  <text x="290" y="1110" class="stepName">already do every Monday.</text>
+
+  <!-- Lower section blank — person stands here -->
+
+  <!-- Bottom footer -->
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">Chat / Cowork / Code</text>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STORY 02 / 06 — THE BOTTLENECK MOVED
+  Stat: 77% of the hardest challenges in successful AI deployments were non-technical.
+  Visual: huge 77%, with the breakdown of what's actually hard.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <style>
+      .label { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 24px; letter-spacing: 0.22em; fill: #807668; text-transform: uppercase; }
+      .lead  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 78px; fill: #1F1C17; }
+      .mega  { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 460px; fill: #B5532A; font-variant-numeric: tabular-nums; }
+      .cap   { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 38px; fill: #3A352D; font-weight: 500; }
+      .item  { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-size: 32px; fill: #1F1C17; font-weight: 500; }
+      .itemMono { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 20px; letter-spacing: 0.14em; fill: #B5532A; text-transform: uppercase; }
+      .foot  { font-family: "JetBrains Mono", "Menlo", monospace; font-size: 22px; letter-spacing: 0.12em; fill: #807668; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#F4EEE3"/>
+
+  <text x="80" y="170" class="label">Stanford Playbook / 02</text>
+  <line x1="80" y1="200" x2="220" y2="200" stroke="#B5532A" stroke-width="3"/>
+
+  <!-- Lead -->
+  <text x="80" y="300" class="lead">The bottleneck</text>
+  <text x="80" y="380" class="lead">has moved.</text>
+
+  <!-- Mega 77% -->
+  <text x="80" y="850" class="mega">77%</text>
+
+  <!-- Caption -->
+  <text x="80" y="930" class="cap">of the hardest challenges in</text>
+  <text x="80" y="980" class="cap">successful AI deployments were</text>
+  <text x="80" y="1030" class="cap" fill="#B5532A">non-technical.</text>
+
+  <!-- Breakdown list -->
+  <text x="80" y="1160" class="itemMono">01 / change management</text>
+  <line x1="80" y1="1180" x2="900" y2="1180" stroke="#807668" stroke-width="1" opacity="0.4"/>
+  <text x="80" y="1240" class="itemMono">02 / data quality</text>
+  <line x1="80" y1="1260" x2="900" y2="1260" stroke="#807668" stroke-width="1" opacity="0.4"/>
+  <text x="80" y="1320" class="itemMono">03 / process redesign</text>
+  <line x1="80" y1="1340" x2="900" y2="1340" stroke="#807668" stroke-width="1" opacity="0.4"/>
+
+  <!-- Tagline -->
+  <text x="80" y="1450" class="item" font-style="italic">It isn't the tech anymore.</text>
+  <text x="80" y="1495" class="item" font-style="italic" fill="#B5532A">It's organizational capability.</text>
+
+  <text x="80" y="1780" class="foot">@hoffdigital</text>
+  <text x="1000" y="1780" class="foot" text-anchor="end">02 / 06 →</text>
+</svg>
