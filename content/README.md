@@ -69,7 +69,6 @@ Material that supports the program but isn't taught directly in sessions.
 | [connector-governance-pattern.md](reference/connector-governance-pattern.md) | How regulated firms (financial, legal, healthcare) use Claude safely. The front-desk metaphor + the six-step de-identification pipeline. Spine of the Corporate Security Module. |
 | [compliance-mental-model.md](reference/compliance-mental-model.md) | What compliance officers are actually thinking. The ten questions they'll ask, LLM-general concerns, Claude-specific posture (honest), red/green flags, and how to run the conversation. |
 | [agent-security-model.md](reference/agent-security-model.md) | The companion to the governance pattern — what the agent can *do* once it has access. The ten agent-specific risks (prompt injection, confused deputy, autonomy drift, supply chain) mapped to OWASP LLM Top 10 and MITRE ATLAS. The CISO conversation. |
-| [zenith-connector-governance.pdf](reference/zenith-connector-governance.pdf) | The canonical case study — a real firm's AI governance playbook. Source material for the pattern above. |
 
 ### [skills/](skills/) — CLAUDE.md skill files
 

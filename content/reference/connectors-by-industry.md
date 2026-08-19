@@ -86,7 +86,7 @@ Claude's current connector catalog is Google-tilted. Outlook, Microsoft Teams, O
 
 ### For regulated industries
 
-Any financial, legal, healthcare, insurance, or similar firm will have compliance questions before connector adoption. Walk them through [connector-governance-pattern.md](connector-governance-pattern.md) — the front-desk metaphor and six-step de-identification pipeline. The Zenith case study ([zenith-connector-governance.pdf](zenith-connector-governance.pdf)) is a real firm's playbook you can adapt. A regulated private cohort should bundle the **Corporate Security Module** on top of the standard curriculum, priced $75K–$150K.
+Any financial, legal, healthcare, insurance, or similar firm will have compliance questions before connector adoption. Walk them through [connector-governance-pattern.md](connector-governance-pattern.md) — the front-desk metaphor and six-step de-identification pipeline. A regulated private cohort should bundle the **Corporate Security Module** on top of the standard curriculum, priced $75K–$150K.
 
 ---
 

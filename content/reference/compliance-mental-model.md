@@ -234,7 +234,6 @@ Claude (on Teams/Enterprise) hits most of the green flags. The red flags are usu
 General compliance questions get the firm to 70%. The remaining 30% is industry-specific. Pair this asset with:
 
 - [connector-governance-pattern.md](connector-governance-pattern.md) — the six-step pipeline, AUP template, industry adaptation table.
-- [zenith-connector-governance.pdf](zenith-connector-governance.pdf) — a concrete case study for wealth management.
 - [connectors-by-industry.md](connectors-by-industry.md) — the specialty-tool stack per industry.
 
 Map the industry before the meeting:

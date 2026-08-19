@@ -9,7 +9,7 @@ updated: "2026-04-18"
 
 # The Connector Governance Pattern — How Regulated Firms Use Claude Safely
 
-*A reusable pattern for any firm whose compliance team is worried about client data reaching Anthropic's servers. Abstracted from Zenith's AI Connector Governance playbook (see [zenith-connector-governance.pdf](zenith-connector-governance.pdf)) and adapted for any regulated industry — financial services, legal, healthcare, insurance, professional services.*
+*A reusable pattern for any firm whose compliance team is worried about client data reaching Anthropic's servers. Generalized from a regulated-firm connector-governance playbook for use across financial services, legal, healthcare, insurance, and professional services.*
 
 **Working draft — April 18, 2026**
 
@@ -96,7 +96,7 @@ If a user asked Claude *"who is CLIENT_007?"* — Claude would not know. That in
 
 ## Acceptable Use Policy (Template)
 
-Every firm adopting Claude needs a written AUP. Here's the template, abstracted from Zenith's. Adapt by swapping *"advisor"* for your role (lawyer, doctor, consultant, etc.) and *"client"* for your subject (patient, matter, case, account).
+Every firm adopting Claude needs a written AUP. This template is generalized from a regulated-firm playbook. Adapt it by swapping *"advisor"* for your role (lawyer, doctor, consultant, etc.) and *"client"* for your subject (patient, matter, case, account).
 
 ### Permitted: Use Claude directly
 
@@ -226,7 +226,7 @@ For regulated firms, the governance pattern maps cleanly to the relevant framewo
 
 ## How to Adapt This Pattern for Your Industry
 
-The Zenith playbook was built for wealth management. The pattern is identical across regulated industries — only the nouns change.
+The reference pattern began in wealth management. The structure is identical across regulated industries — only the nouns change.
 
 | Industry | Replace "client" with | Replace "advisor" with | Key PII to strip |
 |---|---|---|---|
